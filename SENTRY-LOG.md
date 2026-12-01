@@ -1,0 +1,1 @@
+- 2026-12-01 13:01 Step 1 done: Project scaffolded: package.json (type:module, scripts dev/build/test/typecheck/headless), tsconfig.json (strict, ES2020, bundler resolution), vite.config.ts (vitest config), src/index.ts placeholder, tests/smoke.test.ts. npm test passes (1 test), npx tsc --noEmit clean.
