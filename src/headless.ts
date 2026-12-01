@@ -2,14 +2,35 @@
 // Usage: npm run headless [-- --seed N --seconds S --dt 0.016]
 import { createGame } from './core/game.ts';
 
-const args = process.argv.slice(2);
-function arg(name: string, dflt: number): number {
-  const i = args.indexOf('--' + name);
-  return i >= 0 ? Number(args[i + 1]) : dflt;
+const VALID_FLAGS = new Set(['--seed', '--seconds', '--dt']);
+
+function fail(msg: string): never {
+  console.error(`Error: ${msg}`);
+  console.error('Usage: npm run headless [-- --seed N --seconds S --dt 0.016]');
+  process.exit(2);
 }
-const seed = arg('seed', 1337);
-const seconds = arg('seconds', 30);
-const dt = arg('dt', 1 / 60);
+
+function parseArgs(argv: string[]): { seed: number; seconds: number; dt: number } {
+  const values: Record<string, number> = {};
+  const defaults = { seed: 1337, seconds: 30, dt: 1 / 60 };
+  for (let i = 0; i < argv.length; i++) {
+    const flag = argv[i];
+    if (!VALID_FLAGS.has(flag)) fail(`unknown flag '${flag}'`);
+    const raw = argv[i + 1];
+    if (raw === undefined || raw.startsWith('--')) fail(`missing value for '${flag}'`);
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n <= 0) fail(`'${flag}' must be a finite positive number, got '${raw}'`);
+    values[flag.slice(2)] = n;
+    i++;
+  }
+  return {
+    seed: values.seed ?? defaults.seed,
+    seconds: values.seconds ?? defaults.seconds,
+    dt: values.dt ?? defaults.dt,
+  };
+}
+
+const { seed, seconds, dt } = parseArgs(process.argv.slice(2));
 
 const game = createGame({ seed });
 game.start();
