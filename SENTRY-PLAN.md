@@ -32,7 +32,7 @@ Keep src/core pure (types, wind, physics, spawner, scoring, loop) and expose a s
 - [x] 1. Set up project: npm init, install typescript/vite/vitest, add tsconfig and package scripts; verify with npm test
 - [x] 2. Add core types and constants for balloon, clouds, wind, and game state; verify with npx tsc --noEmit
 - [x] 3. Implement seeded RNG and wind field with layers, gusts, and sample(x,y,t); verify with vitest wind tests
-- [ ] 4. Implement balloon physics: lift, gravity, drag, wind push, and clamping; verify with vitest physics tests
+- [x] 4. Implement balloon physics: lift, gravity, drag, wind push, and clamping; verify with vitest physics tests
 - [ ] 5. Implement cloud spawner and collision detection; verify with vitest spawner/collision tests
 - [ ] 6. Implement scoring, distance, wind-streak bonus, and game-over conditions; verify with vitest scoring tests
 - [ ] 7. Add headless game loop and deterministic run harness; verify with npm run headless
