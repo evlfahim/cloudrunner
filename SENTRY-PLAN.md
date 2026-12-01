@@ -40,4 +40,4 @@ Keep src/core pure (types, wind, physics, spawner, scoring, loop) and expose a s
 - [x] 9. Add keyboard/pointer controls and pause/restart/game-over flow; verify manually in browser
 - [x] 10. Add best-score persistence and accessibility labels; verify with npm test and browser check
 - [x] 11. Export plugin-style core API and a minimal browser adapter; verify with npm test and npm run dev
-- [ ] 12. Write README with run instructions, controls, architecture, and plugin-wrapping guide; verify with npm test and npm run dev
+- [x] 12. Write README with run instructions, controls, architecture, and plugin-wrapping guide; verify with npm test and npm run dev
