@@ -72,6 +72,7 @@ export function createGame(options: GameOptions = {}): GameHandle {
 
   function step(dt: number, input: PhysicsInput = { thrust: false }): void {
     if (state.phase !== 'playing') return;
+    if (!Number.isFinite(dt) || dt <= 0) return;
     state.time += dt;
 
     const gustStarted = updateWind(state.wind, dt, rng);

@@ -40,7 +40,7 @@ game.on('gust', () => gusts++);
 game.on('streak', () => streaks++);
 game.on('lift', () => lifts++);
 
-const frames = Math.round(seconds / dt);
+const frames = Number.isFinite(dt) && dt > 0 ? Math.max(0, Math.round(seconds / dt)) : 0;
 for (let i = 0; i < frames; i++) {
   // Scripted input: thrust in pulses to exercise physics deterministically.
   const t = i * dt;

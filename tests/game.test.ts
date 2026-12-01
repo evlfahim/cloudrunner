@@ -85,3 +85,14 @@ describe('best score persistence', () => {
     g.destroy();
   });
 });
+
+describe('dt guard', () => {
+  it('ignores zero/negative/non-finite dt', () => {
+    const g = createGame({ seed: 1 });
+    g.start();
+    g.step(1 / 60);
+    const t = g.state.time;
+    g.step(0); g.step(-0.5); g.step(NaN); g.step(Infinity);
+    expect(g.state.time).toBe(t);
+  });
+});
