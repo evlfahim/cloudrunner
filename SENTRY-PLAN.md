@@ -34,7 +34,7 @@ Keep src/core pure (types, wind, physics, spawner, scoring, loop) and expose a s
 - [x] 3. Implement seeded RNG and wind field with layers, gusts, and sample(x,y,t); verify with vitest wind tests
 - [x] 4. Implement balloon physics: lift, gravity, drag, wind push, and clamping; verify with vitest physics tests
 - [x] 5. Implement cloud spawner and collision detection; verify with vitest spawner/collision tests
-- [ ] 6. Implement scoring, distance, wind-streak bonus, and game-over conditions; verify with vitest scoring tests
+- [x] 6. Implement scoring, distance, wind-streak bonus, and game-over conditions; verify with vitest scoring tests
 - [ ] 7. Add headless game loop and deterministic run harness; verify with npm run headless
 - [ ] 8. Add canvas renderer with parallax clouds, wind ribbons, balloon, and HUD; verify with npm run dev
 - [ ] 9. Add keyboard/pointer controls and pause/restart/game-over flow; verify manually in browser

@@ -6,7 +6,7 @@ import { BALLOON_RADIUS, GRAVITY, LIFT, MAX_SPEED } from '../src/core/constants'
 
 function makeState(overrides: Partial<GameState> = {}): GameState {
   return {
-    phase: 'playing', time: 0, distance: 0, score: 0, streak: 0, bestStreak: 0,
+    phase: 'playing', time: 0, distance: 0, score: 0, streak: 0, bestStreak: 0, streakTimer: 0, bonus: 0,
     balloon: { pos: { x: 200, y: 200 }, vel: { x: 0, y: 0 }, radius: BALLOON_RADIUS, lift: LIFT, wobble: 0 },
     clouds: [], liftZones: [], wind: createWindField(42), seed: 42,
     width: 960, height: 540, nextCloudId: 0, nextZoneId: 0, spawnTimer: 0, zoneTimer: 0, events: [],

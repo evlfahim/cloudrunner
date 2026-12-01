@@ -49,6 +49,8 @@ export interface GameState {
   score: number;
   streak: number;
   bestStreak: number;
+  streakTimer: number;
+  bonus: number;
   balloon: Balloon;
   clouds: Cloud[];
   liftZones: LiftZone[];
