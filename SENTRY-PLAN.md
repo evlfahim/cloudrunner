@@ -37,7 +37,7 @@ Keep src/core pure (types, wind, physics, spawner, scoring, loop) and expose a s
 - [x] 6. Implement scoring, distance, wind-streak bonus, and game-over conditions; verify with vitest scoring tests
 - [x] 7. Add headless game loop and deterministic run harness; verify with npm run headless
 - [x] 8. Add canvas renderer with parallax clouds, wind ribbons, balloon, and HUD; verify with npm run dev
-- [ ] 9. Add keyboard/pointer controls and pause/restart/game-over flow; verify manually in browser
+- [x] 9. Add keyboard/pointer controls and pause/restart/game-over flow; verify manually in browser
 - [ ] 10. Add best-score persistence and accessibility labels; verify with npm test and browser check
 - [ ] 11. Export plugin-style core API and a minimal browser adapter; verify with npm test and npm run dev
 - [ ] 12. Write README with run instructions, controls, architecture, and plugin-wrapping guide; verify with npm test and npm run dev
