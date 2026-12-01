@@ -44,4 +44,4 @@ Keep src/core pure (types, wind, physics, spawner, scoring, loop) and expose a s
 - [x] 13. Validate headless CLI args (seed/seconds/dt must be finite positive numbers) and error out with a clear message on invalid input
 - [x] 14. Guard against dt=0/negative in the headless loop (or clamp it) so frames cannot become Infinity
 - [x] 15. Reject or warn on degenerate inputs like --seconds 0 and print a non-empty summary
-- [ ] 16. Reject unknown flags and missing values in the headless argument parser
+- [x] 16. Reject unknown flags and missing values in the headless argument parser

@@ -55,3 +55,12 @@ describe('degenerateWarnings', () => {
     expect(degenerateWarnings({ seed: 1, seconds: 1, dt: 0.1 }, 10)).toEqual([]);
   });
 });
+
+describe('headless arg parsing edge cases', () => {
+  it('rejects a value that looks like a flag', () => {
+    expect(() => parseArgs(['--seed', '--dt'])).toThrow(HeadlessArgError);
+  });
+  it('rejects unknown flags anywhere in the argv', () => {
+    expect(() => parseArgs(['--seed', '1', '--bogus', '2'])).toThrow(HeadlessArgError);
+  });
+});
