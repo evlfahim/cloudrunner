@@ -6,6 +6,7 @@ import { stepSpawner } from './spawner.ts';
 import { stepScoring } from './scoring.ts';
 import { collideLiftZone } from './collision.ts';
 import { DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_SEED, BALLOON_RADIUS, BALLOON_START_X, WORLD_SPEED } from './constants.ts';
+import { loadBestScore, saveBestScore } from './bestscore.ts';
 
 export interface GameHandle extends Game {
   step(dt: number, input?: PhysicsInput): void;
@@ -17,7 +18,7 @@ export interface GameHandle extends Game {
   drainEvents(): GameEvent[];
 }
 
-function initState(seed: number, width: number, height: number): GameState {
+function initState(seed: number, width: number, height: number, bestScore = 0): GameState {
   return {
     phase: 'ready',
     time: 0,
@@ -45,6 +46,7 @@ function initState(seed: number, width: number, height: number): GameState {
     spawnTimer: 0.4,
     zoneTimer: 2.0,
     events: [],
+    bestScore,
   };
 }
 
@@ -52,7 +54,8 @@ export function createGame(options: GameOptions = {}): GameHandle {
   const seed = options.seed ?? DEFAULT_SEED;
   const width = options.width ?? DEFAULT_WIDTH;
   const height = options.height ?? DEFAULT_HEIGHT;
-  let state = initState(seed, width, height);
+  const storage = options.storage ?? null;
+  let state = initState(seed, width, height, loadBestScore(storage));
   let rng: Rng = createRng(seed ^ 0x51f15e);
   let wasInZone = false;
   const listeners = new Map<string, Set<(e: GameEvent) => void>>();
@@ -84,13 +87,17 @@ export function createGame(options: GameOptions = {}): GameHandle {
     const before = state.events.length;
     stepScoring(state, dt);
     for (let i = before; i < state.events.length; i++) emit(state.events[i]);
+    if ((state.phase as string) === 'gameover') {
+      const best = saveBestScore(storage, state.score);
+      state.bestScore = best;
+    }
   }
 
   function start() { if (state.phase === 'ready' || state.phase === 'gameover') { state.phase = 'playing'; } }
   function pause() { if (state.phase === 'playing') state.phase = 'paused'; }
   function resume() { if (state.phase === 'paused') state.phase = 'playing'; }
   function restart() {
-    state = initState(seed, width, height);
+    state = initState(seed, width, height, state.bestScore);
     rng = createRng(seed ^ 0x51f15e);
     wasInZone = false;
     state.phase = 'playing';

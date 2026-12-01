@@ -161,9 +161,11 @@ function drawHUD(ctx: CanvasRenderingContext2D, state: GameState): void {
   ctx.font = '14px system-ui, sans-serif';
   ctx.fillStyle = '#cfe3ff';
   ctx.fillText(`Distance ${Math.floor(state.distance)}m`, 170, 24);
+  ctx.fillStyle = '#ffd76a';
+  ctx.fillText(`Best ${state.bestScore ?? 0}`, 330, 24);
   if (state.streak > 0) {
     ctx.fillStyle = '#ffd76a';
-    ctx.fillText(`Streak x${state.streak}`, 330, 24);
+    ctx.fillText(`Streak x${state.streak}`, 430, 24);
   }
   const gust = state.wind.gustActive > 0;
   ctx.textAlign = 'right';

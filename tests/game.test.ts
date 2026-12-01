@@ -63,3 +63,25 @@ describe('game loop', () => {
     expect(g.state.phase).toBe('playing');
   });
 });
+
+describe('best score persistence', () => {
+  it('persists best score on gameover via storage', () => {
+    const data: Record<string, string> = {};
+    const storage = { getItem: (k: string) => (k in data ? data[k] : null), setItem: (k: string, v: string) => { data[k] = v; } };
+    const g = createGame({ seed: 7, storage });
+    g.start();
+    // force gameover by stepping until collision
+    for (let i = 0; i < 20000 && g.state.phase !== 'gameover'; i++) g.step(1 / 60, { thrust: i % 120 < 30 });
+    expect(g.state.phase).toBe('gameover');
+    expect(g.state.bestScore).toBeGreaterThanOrEqual(g.state.score);
+    expect(Number(data['cloudrunner.best'])).toBe(g.state.bestScore);
+    g.destroy();
+  });
+
+  it('loads existing best from storage at start', () => {
+    const storage = { getItem: () => '123', setItem: () => {} };
+    const g = createGame({ seed: 7, storage });
+    expect(g.state.bestScore).toBe(123);
+    g.destroy();
+  });
+});

@@ -4,7 +4,8 @@ import { render } from './core/render.ts';
 const canvas = document.getElementById('game') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d')!;
 const statusEl = document.getElementById('status');
-const game = createGame({ width: canvas.width, height: canvas.height });
+const scoreLive = document.getElementById('score-live');
+const game = createGame({ width: canvas.width, height: canvas.height, storage: typeof localStorage !== 'undefined' ? localStorage : null });
 
 let thrust = false;
 let last = performance.now();
@@ -18,6 +19,7 @@ function frame(now: number) {
   last = now;
   game.step(dt, { thrust });
   render(ctx, game.state);
+  if (scoreLive) scoreLive.textContent = `Score ${game.state.score}, distance ${Math.floor(game.state.distance)} meters, best ${game.state.bestScore ?? 0}`;
   requestAnimationFrame(frame);
 }
 
@@ -59,7 +61,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && game.state.phase === 'playing') { game.pause(); setStatus('Paused'); }
 });
 
-game.on('gameover', () => setStatus(`Game over. Score ${game.state.score}`));
+game.on('gameover', () => setStatus(`Game over. Score ${game.state.score}. Best ${game.state.bestScore}`));
 
 setStatus('Ready. Press Space or tap to start');
 requestAnimationFrame(frame);

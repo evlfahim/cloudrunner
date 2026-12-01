@@ -63,6 +63,7 @@ export interface GameState {
   spawnTimer: number;
   zoneTimer: number;
   events: GameEvent[];
+  bestScore?: number;
 }
 
 export type GameEventType = 'gust' | 'streak' | 'collision' | 'gameover' | 'lift';
@@ -77,6 +78,7 @@ export interface GameOptions {
   seed?: number;
   width?: number;
   height?: number;
+  storage?: import('./bestscore.ts').StorageLike | null;
 }
 
 export interface Game {
