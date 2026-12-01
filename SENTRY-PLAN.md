@@ -41,3 +41,7 @@ Keep src/core pure (types, wind, physics, spawner, scoring, loop) and expose a s
 - [x] 10. Add best-score persistence and accessibility labels; verify with npm test and browser check
 - [x] 11. Export plugin-style core API and a minimal browser adapter; verify with npm test and npm run dev
 - [x] 12. Write README with run instructions, controls, architecture, and plugin-wrapping guide; verify with npm test and npm run dev
+- [ ] 13. Validate headless CLI args (seed/seconds/dt must be finite positive numbers) and error out with a clear message on invalid input
+- [ ] 14. Guard against dt=0/negative in the headless loop (or clamp it) so frames cannot become Infinity
+- [ ] 15. Reject or warn on degenerate inputs like --seconds 0 and print a non-empty summary
+- [ ] 16. Reject unknown flags and missing values in the headless argument parser
