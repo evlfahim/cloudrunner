@@ -29,7 +29,7 @@ Plain web + TypeScript + Vite + Vitest; no paid services; core logic is dependen
 Keep src/core pure (types, wind, physics, spawner, scoring, loop) and expose a small API: createGame({seed,width,height}), step(dt), render(ctx), on(event), destroy(); wrap as an npm/browser plugin or Sentry-style addon by injecting a canvas and options, with the same core reusable in Node tests
 
 ## Steps
-- [ ] 1. Set up project: npm init, install typescript/vite/vitest, add tsconfig and package scripts; verify with npm test
+- [x] 1. Set up project: npm init, install typescript/vite/vitest, add tsconfig and package scripts; verify with npm test
 - [ ] 2. Add core types and constants for balloon, clouds, wind, and game state; verify with npx tsc --noEmit
 - [ ] 3. Implement seeded RNG and wind field with layers, gusts, and sample(x,y,t); verify with vitest wind tests
 - [ ] 4. Implement balloon physics: lift, gravity, drag, wind push, and clamping; verify with vitest physics tests
