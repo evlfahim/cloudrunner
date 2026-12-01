@@ -1,6 +1,6 @@
-import type { Vec2, WindField, WindLayer } from './types';
-import { createRng, range, type Rng } from './rng';
-import { GUST_DURATION, GUST_MAX_INTERVAL, GUST_MIN_INTERVAL, GUST_STRENGTH } from './constants';
+import type { Vec2, WindField, WindLayer } from './types.ts';
+import { createRng, range, type Rng } from './rng.ts';
+import { GUST_DURATION, GUST_MAX_INTERVAL, GUST_MIN_INTERVAL, GUST_STRENGTH } from './constants.ts';
 
 export function createWindField(seed: number): WindField {
   const rng = createRng(seed ^ 0x9e3779b9);

@@ -1,4 +1,4 @@
-import type { GameState, Cloud } from './types';
+import type { GameState, Cloud } from './types.ts';
 
 // Circle-vs-circle collision between balloon and clouds.
 // Returns the list of colliding clouds.

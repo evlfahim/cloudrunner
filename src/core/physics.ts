@@ -1,6 +1,6 @@
-import type { GameState } from './types';
-import { sampleWind } from './wind';
-import { GRAVITY, LIFT, DRAG, MAX_SPEED } from './constants';
+import type { GameState } from './types.ts';
+import { sampleWind } from './wind.ts';
+import { GRAVITY, LIFT, DRAG, MAX_SPEED } from './constants.ts';
 
 export interface PhysicsInput {
   thrust: boolean; // player holding up / pointer down

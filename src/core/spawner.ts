@@ -1,9 +1,9 @@
-import type { GameState, Cloud, LiftZone } from './types';
-import { createRng, range, int } from './rng';
+import type { GameState, Cloud, LiftZone } from './types.ts';
+import { createRng, range, int } from './rng.ts';
 import {
   CLOUD_SPAWN_INTERVAL, ZONE_SPAWN_INTERVAL,
   CLOUD_RADIUS_MIN, CLOUD_RADIUS_MAX, WORLD_SPEED, LAYER_SPEEDS,
-} from './constants';
+} from './constants.ts';
 
 // Deterministic per-spawn RNG derived from seed + id (stable across replays).
 function spawnRng(state: GameState, id: number) {

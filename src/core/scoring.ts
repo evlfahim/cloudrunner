@@ -1,7 +1,7 @@
-import type { GameState } from './types';
-import { WORLD_SPEED, STREAK_WINDOW, STREAK_BONUS } from './constants';
-import { balloonWindSpeed } from './physics';
-import { collideClouds } from './collision';
+import type { GameState } from './types.ts';
+import { WORLD_SPEED, STREAK_WINDOW, STREAK_BONUS } from './constants.ts';
+import { balloonWindSpeed } from './physics.ts';
+import { collideClouds } from './collision.ts';
 
 // Wind-riding threshold: balloon must be moving with the wind (relative speed
 // below this) to count as "riding" the wind.
